@@ -1,0 +1,122 @@
+{
+ "task-01": [
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true
+ ],
+ "task-02": [
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true
+ ],
+ "task-03": [
+  true,
+  false,
+  true,
+  true,
+  false,
+  true,
+  false,
+  true
+ ],
+ "task-04": [
+  true,
+  true,
+  true,
+  false,
+  true,
+  true,
+  true,
+  true
+ ],
+ "task-05": [
+  true,
+  true,
+  true,
+  true,
+  false,
+  true,
+  true,
+  true
+ ],
+ "task-06": [
+  true,
+  true,
+  false,
+  false,
+  true,
+  false,
+  false,
+  false
+ ],
+ "task-07": [
+  false,
+  true,
+  false,
+  true,
+  true,
+  false,
+  true,
+  false
+ ],
+ "task-08": [
+  true,
+  false,
+  false,
+  false,
+  false,
+  true,
+  false,
+  false
+ ],
+ "task-09": [
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  true,
+  false
+ ],
+ "task-10": [
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  true,
+  false
+ ],
+ "task-11": [
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false
+ ],
+ "task-12": [
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false
+ ]
+}
