@@ -76,6 +76,10 @@ def paired_bootstrap(a: Sequence[float], b: Sequence[float], n_boot: int = 5000,
     """
     if len(a) != len(b) or not a:
         raise ValueError("a and b must be the same non-zero length")
+    if n_boot < 1:
+        raise ValueError("n_boot must be positive")
+    if any(not math.isfinite(float(x)) for x in list(a) + list(b)):
+        raise ValueError("scores must all be finite numbers")
     d = [x - y for x, y in zip(a, b)]
     n = len(d)
     rng = random.Random(seed)
