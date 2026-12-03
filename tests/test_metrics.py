@@ -87,3 +87,25 @@ def test_cli_on_synthetic_file(capsys):
     assert main([str(EX / "synthetic_attempts.json"), "-k", "4"]) == 0
     out = json.loads(capsys.readouterr().out)
     assert out["tasks"] == 12 and 0 <= out["pass^4"] <= out["pass@4"] <= 1
+
+
+
+@pytest.mark.parametrize("kwargs", [
+    {"alpha": 0}, {"alpha": 1}, {"n_boot": 0},
+])
+def test_bootstrap_rejects_invalid_configuration(kwargs):
+    with pytest.raises(ValueError):
+        bootstrap_ci([0.2, 0.8], **kwargs)
+
+
+def test_paired_bootstrap_rejects_invalid_sample_count_and_non_finite():
+    with pytest.raises(ValueError):
+        paired_bootstrap([1.0], [0.0], n_boot=0)
+    with pytest.raises(ValueError):
+        paired_bootstrap([float("nan")], [0.0])
+
+
+@pytest.mark.parametrize("successes,n,z", [(-1, 10, 1.96), (11, 10, 1.96), (1, 10, 0)])
+def test_wilson_interval_rejects_invalid_inputs(successes, n, z):
+    with pytest.raises(ValueError):
+        wilson_interval(successes, n, z)
