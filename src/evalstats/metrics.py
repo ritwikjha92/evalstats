@@ -54,6 +54,12 @@ def bootstrap_ci(values: Sequence[float], alpha: float = 0.05, n_boot: int = 200
     """Percentile bootstrap CI for the mean. Returns (mean, low, high). Resamples tasks."""
     if not values:
         raise ValueError("values is empty")
+    if not 0 < alpha < 1:
+        raise ValueError("alpha must be between 0 and 1")
+    if n_boot < 1:
+        raise ValueError("n_boot must be positive")
+    if any(not math.isfinite(float(value)) for value in values):
+        raise ValueError("values must all be finite numbers")
     rng = random.Random(seed)
     n = len(values)
     means = sorted(sum(values[rng.randrange(n)] for _ in range(n)) / n for _ in range(n_boot))
@@ -70,6 +76,10 @@ def paired_bootstrap(a: Sequence[float], b: Sequence[float], n_boot: int = 5000,
     """
     if len(a) != len(b) or not a:
         raise ValueError("a and b must be the same non-zero length")
+    if n_boot < 1:
+        raise ValueError("n_boot must be positive")
+    if any(not math.isfinite(float(x)) for x in list(a) + list(b)):
+        raise ValueError("scores must all be finite numbers")
     d = [x - y for x, y in zip(a, b)]
     n = len(d)
     rng = random.Random(seed)
@@ -114,6 +124,10 @@ def wilson_interval(successes: int, n: int, z: float = 1.96) -> tuple[float, flo
     """Wilson score interval for a single pass rate."""
     if n <= 0:
         raise ValueError("n must be positive")
+    if not 0 <= successes <= n:
+        raise ValueError("successes must be between 0 and n")
+    if not math.isfinite(float(z)) or z <= 0:
+        raise ValueError("z must be a positive finite number")
     p = successes / n
     denom = 1 + z * z / n
     centre = (p + z * z / (2 * n)) / denom
