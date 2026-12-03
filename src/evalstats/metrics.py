@@ -54,6 +54,12 @@ def bootstrap_ci(values: Sequence[float], alpha: float = 0.05, n_boot: int = 200
     """Percentile bootstrap CI for the mean. Returns (mean, low, high). Resamples tasks."""
     if not values:
         raise ValueError("values is empty")
+    if not 0 < alpha < 1:
+        raise ValueError("alpha must be between 0 and 1")
+    if n_boot < 1:
+        raise ValueError("n_boot must be positive")
+    if any(not math.isfinite(float(value)) for value in values):
+        raise ValueError("values must all be finite numbers")
     rng = random.Random(seed)
     n = len(values)
     means = sorted(sum(values[rng.randrange(n)] for _ in range(n)) / n for _ in range(n_boot))
